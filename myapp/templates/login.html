@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-container">
+    <h2>Жүйеге кіру</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="auth-btn">Кіру</button>
+    </form>
+    <div class="auth-footer">
+        Аккаунтыңыз жоқ па? <a href="{% url 'register' %}">Тіркелу</a>
+    </div>
+</div>
+{% endblock %}

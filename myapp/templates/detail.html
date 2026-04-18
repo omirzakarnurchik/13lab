@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <p><b>Бағасы:</b> {{ product.price }} тг</p>
+    <p><b>Сипаттамасы:</b> {{ product.description }}</p>
+    <p><b>Скидка:</b> {{ product.skidka }}</p>
+
+
+    <hr>
+    <h3>Пікірлер:</h3>
+    {% for comment in comments %}
+        <div style="background: #f9f9f9; padding: 10px; margin-bottom: 5px;">
+            <p>{{ comment.text }}</p>
+            <small>{{ comment.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>Әзірге пікір жоқ.</p>
+    {% endfor %}
+{% endblock %}

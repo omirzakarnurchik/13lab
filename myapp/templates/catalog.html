@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>
+        {% if current_category %}
+            {{ current_category.name }} бөлімі
+        {% else %}
+            Барлық тауарлар
+        {% endif %}
+    </h2>
+
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                <h4>{{ product.name }}</h4>
+                <p class="price">{{ product.price }} тг</p>
+                <p style="color: #666; font-size: 0.9rem;">{{ product.description|truncatewords:10 }}</p>
+                <a href="{% url 'product_detail' product.id %}" class="btn">Толығырақ</a>
+            </div>
+        {% empty %}
+            <p>Бұл бөлімде әзірге тауар жоқ.</p>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="{% url 'home' %}" style="color: #3498db;">← Артқа қайту</a>
+    </div>
+{% endblock %}

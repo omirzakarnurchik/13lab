@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2 style="text-align: center; margin-bottom: 30px;">Санаттарды таңдаңыз</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+        {% for category in categories %}
+            <a href="{% url 'catalog' %}?category={{ category.id }}" class="btn" style="padding: 15px 30px; font-size: 1.1rem;">
+                {{ category.name }}
+            </a>
+        {% empty %}
+            <p>Санаттар әлі қосылмаған.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
